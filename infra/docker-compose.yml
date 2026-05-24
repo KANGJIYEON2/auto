@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  # ─── PostgreSQL ────────────────────────────────────────────
+  postgres:
+    image: postgres:15
+    container_name: auto-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: auto
+      POSTGRES_PASSWORD: auto1234
+      POSTGRES_DB: auto_tools
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auto -d auto_tools"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ─── Backend (FastAPI) ─────────────────────────────────────
+  backend:
+    build:
+      context: ../packages/backend
+      dockerfile: Dockerfile
+    container_name: auto-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ../packages/backend/.env
+    volumes:
+      - ../packages/backend:/app
+    working_dir: /app
+
+  # ─── Frontend (Vite dev) ───────────────────────────────────
+  frontend:
+    build:
+      context: ../packages/frontend
+      dockerfile: Dockerfile
+    container_name: auto-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ../packages/frontend:/app
+      - /app/node_modules
+    working_dir: /app
+
+volumes:
+  pgdata:

@@ -1,0 +1,36 @@
+# 공통
+Pillow
+
+# 01. 스크린샷 증빙
+mss
+pynput
+python-docx
+
+# 02. 복붙 RPA
+pyautogui
+pyperclip
+openpyxl
+
+# 03. 파일 버전 해결
+# (python-docx, openpyxl 위에서 설치됨)
+
+# 05. 멀티채널 발송
+requests
+markdown
+
+# 06. PDF 도구
+pypdf
+reportlab
+
+# 07. 영수증 매칭
+pandas
+
+# 08. 회의 시간 탐색
+# (pandas 위에서 설치됨)
+
+# 10. 웹 매크로
+selenium
+webdriver-manager
+
+# 선택 (OCR 기능 사용 시)
+# pytesseract
